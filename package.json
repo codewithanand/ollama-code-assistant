@@ -1,0 +1,178 @@
+{
+    "name": "ai-coding-agent",
+    "displayName": "AI Coding Agent",
+    "description": "AI-powered coding assistant with code analysis, knowledge base, and code generation using Ollama",
+    "version": "0.0.1",
+    "publisher": "ai-agent",
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "Programming Languages",
+        "Machine Learning",
+        "Snippets"
+    ],
+    "activationEvents": [
+        "onStartupFinished",
+        "onView:ai-coding-agent-chat",
+        "onView:ai-coding-agent-knowledge",
+        "onView:ai-coding-agent-analysis"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "ai-coding-agent.analyzeCode",
+                "title": "AI Agent: Analyze Current File"
+            },
+            {
+                "command": "ai-coding-agent.analyzeWorkspace",
+                "title": "AI Agent: Analyze Workspace"
+            },
+            {
+                "command": "ai-coding-agent.generateCode",
+                "title": "AI Agent: Generate Code"
+            },
+            {
+                "command": "ai-coding-agent.explainCode",
+                "title": "AI Agent: Explain Selected Code"
+            },
+            {
+                "command": "ai-coding-agent.refactorCode",
+                "title": "AI Agent: Refactor Selected Code"
+            },
+            {
+                "command": "ai-coding-agent.openChat",
+                "title": "AI Agent: Open Chat"
+            },
+            {
+                "command": "ai-coding-agent.buildKnowledgeBase",
+                "title": "AI Agent: Build Knowledge Base"
+            },
+            {
+                "command": "ai-coding-agent.viewKnowledgeBase",
+                "title": "AI Agent: View Knowledge Base"
+            },
+            {
+                "command": "ai-coding-agent.configure",
+                "title": "AI Agent: Configure Settings"
+            }
+        ],
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "ai-coding-agent",
+                    "title": "AI Coding Agent",
+                    "icon": "./resources/icon.svg"
+                }
+            ]
+        },
+        "views": {
+            "ai-coding-agent": [
+                {
+                    "type": "webview",
+                    "id": "ai-coding-agent-chat",
+                    "name": "AI Chat"
+                },
+                {
+                    "type": "webview",
+                    "id": "ai-coding-agent-knowledge",
+                    "name": "Knowledge Base"
+                },
+                {
+                    "type": "webview",
+                    "id": "ai-coding-agent-analysis",
+                    "name": "Code Analysis"
+                }
+            ]
+        },
+        "configuration": {
+            "title": "AI Coding Agent",
+            "properties": {
+                "aiCodingAgent.ollamaUrl": {
+                    "type": "string",
+                    "default": "http://localhost:11434",
+                    "description": "Ollama API URL"
+                },
+                "aiCodingAgent.modelName": {
+                    "type": "string",
+                    "default": "deepseek-coder:1.3b",
+                    "description": "AI model name to use"
+                },
+                "aiCodingAgent.temperature": {
+                    "type": "number",
+                    "default": 0.7,
+                    "minimum": 0,
+                    "maximum": 2,
+                    "description": "Model temperature (creativity level)"
+                },
+                "aiCodingAgent.maxTokens": {
+                    "type": "number",
+                    "default": 2048,
+                    "description": "Maximum tokens in response"
+                },
+                "aiCodingAgent.autoAnalyze": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Automatically analyze files on open"
+                },
+                "aiCodingAgent.knowledgeBasePath": {
+                    "type": "string",
+                    "default": ".ai-agent/knowledge",
+                    "description": "Path to store knowledge base (relative to workspace)"
+                }
+            }
+        },
+        "keybindings": [
+            {
+                "command": "ai-coding-agent.openChat",
+                "key": "ctrl+shift+a",
+                "mac": "cmd+shift+a"
+            },
+            {
+                "command": "ai-coding-agent.explainCode",
+                "key": "ctrl+shift+e",
+                "mac": "cmd+shift+e",
+                "when": "editorHasSelection"
+            }
+        ],
+        "menus": {
+            "editor/context": [
+                {
+                    "command": "ai-coding-agent.explainCode",
+                    "when": "editorHasSelection",
+                    "group": "ai-agent@1"
+                },
+                {
+                    "command": "ai-coding-agent.refactorCode",
+                    "when": "editorHasSelection",
+                    "group": "ai-agent@2"
+                },
+                {
+                    "command": "ai-coding-agent.generateCode",
+                    "group": "ai-agent@3"
+                }
+            ]
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "pretest": "npm run compile && npm run lint",
+        "lint": "eslint src --ext ts",
+        "test": "node ./out/test/runTest.js"
+    },
+    "devDependencies": {
+        "@types/axios": "^0.9.36",
+        "@types/node": "^20.x",
+        "@types/vscode": "^1.85.0",
+        "@typescript-eslint/eslint-plugin": "^6.15.0",
+        "@typescript-eslint/parser": "^6.15.0",
+        "eslint": "^8.56.0",
+        "typescript": "^5.3.3"
+    },
+    "dependencies": {
+        "axios": "^1.6.5"
+    }
+}
